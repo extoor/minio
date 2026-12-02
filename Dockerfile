@@ -25,10 +25,14 @@ RUN git clone -q --depth 1 --branch "${MC_RELEASE}" https://github.com/minio/mc.
     ldflags=$(MC_RELEASE=RELEASE go run buildscripts/gen-ldflags.go "$v") && \
     go build -tags kqueue -trimpath -ldflags "$ldflags" -o /go/bin/mc
 
-# static curl, as upstream (dockerscripts/download-static-curl.sh)
+# static curl, as upstream (dockerscripts/download-static-curl.sh), pinned + sha256-checked
+ARG STATIC_CURL_VERSION=v8.11.0
 RUN case "$TARGETARCH" in arm64) a=aarch64 ;; *) a="$TARGETARCH" ;; esac && \
-    curl -f -L -s -q "https://github.com/moparisthebest/static-curl/releases/latest/download/curl-$a" -o /go/bin/curl && \
-    chmod +x /go/bin/curl
+    base="https://github.com/moparisthebest/static-curl/releases/download/${STATIC_CURL_VERSION}" && \
+    curl -f -L -s -q "$base/curl-$a" -o /tmp/curl-$a && \
+    curl -f -L -s -q "$base/sha256sum.txt" -o /tmp/sha256sum.txt && \
+    cd /tmp && grep " curl-$a\$" sha256sum.txt | sha256sum -c - && \
+    install -m 0755 /tmp/curl-$a /go/bin/curl
 
 FROM ${FINAL_BASE_IMAGE}
 ARG MINIO_RELEASE

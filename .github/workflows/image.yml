@@ -41,7 +41,7 @@ jobs:
         id: cfg
         run: |
           set -a; . ./build.env; set +a
-          for v in MINIO_RELEASE MC_RELEASE GO_IMAGE FINAL_BASE_IMAGE; do
+          for v in MINIO_RELEASE MC_RELEASE GO_IMAGE FINAL_BASE_IMAGE STATIC_CURL_VERSION; do
             echo "$v=${!v}" >> "$GITHUB_OUTPUT"
           done
 
@@ -67,6 +67,7 @@ jobs:
             MC_RELEASE=${{ steps.cfg.outputs.MC_RELEASE }}
             GO_IMAGE=${{ steps.cfg.outputs.GO_IMAGE }}
             FINAL_BASE_IMAGE=${{ steps.cfg.outputs.FINAL_BASE_IMAGE }}
+            STATIC_CURL_VERSION=${{ steps.cfg.outputs.STATIC_CURL_VERSION }}
           labels: |
             org.opencontainers.image.title=minio
             org.opencontainers.image.description=MinIO ${{ steps.cfg.outputs.MINIO_RELEASE }} + mc ${{ steps.cfg.outputs.MC_RELEASE }} built from source
