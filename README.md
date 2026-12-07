@@ -1,5 +1,7 @@
 # minio (built from source)
 
+**English** | [Українська](README.uk.md) | [Русский](README.ru.md)
+
 MinIO server **RELEASE.2024-12-18T13-15-44Z** + mc **RELEASE.2024-11-21T17-21-54Z**, built from the upstream git
 tags for `linux/amd64` and `linux/arm64`, published as `ghcr.io/extoor/minio`.
 
